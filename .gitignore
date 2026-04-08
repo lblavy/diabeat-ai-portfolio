@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Notebook
+.ipynb_checkpoints/
+
+# Environnements
+.env
+.env.local
+.venv/
+venv/
+env/
+ENV/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Outils locaux
+.vscode/
+.idea/
+.cursorignore
+.cursorindexingignore
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Artefacts locaux non conservés dans le repo public
+mlruns/
+.dvc_storage/
+
+# Données générées : on ne garde que les artefacts utiles au projet
+data/generated/*
+!data/generated/nhanes_all_cycles_pipeline.csv
+!data/generated/nhanes_all_cycles_pipeline.csv.dvc
+
+# Work : on ne garde que quelques exemples lisibles
+work/*
+!work/README.md
+!work/diabeat_ui_audit/
+work/diabeat_ui_audit/*
+!work/diabeat_ui_audit/predict_requests.jsonl
+
+!work/pipeline_monitoring_data_models_20260324_094607_198095/
+work/pipeline_monitoring_data_models_20260324_094607_198095/*
+!work/pipeline_monitoring_data_models_20260324_094607_198095/nhanes_all_cycles.csv
+!work/pipeline_monitoring_data_models_20260324_094607_198095/preprocessing_preview.json
+!work/pipeline_monitoring_data_models_20260324_094607_198095/report.md
+!work/pipeline_monitoring_data_models_20260324_094607_198095/summary.json
+!work/pipeline_monitoring_data_models_20260324_094607_198095/processed/
+work/pipeline_monitoring_data_models_20260324_094607_198095/processed/*
+!work/pipeline_monitoring_data_models_20260324_094607_198095/processed/*.parquet
+
+!work/pipeline_monitoring_data_models_20260324_095115_684762/
+work/pipeline_monitoring_data_models_20260324_095115_684762/*
+!work/pipeline_monitoring_data_models_20260324_095115_684762/nhanes_all_cycles.csv
+!work/pipeline_monitoring_data_models_20260324_095115_684762/preprocessing_preview.json
+!work/pipeline_monitoring_data_models_20260324_095115_684762/report.md
+!work/pipeline_monitoring_data_models_20260324_095115_684762/summary.json
+!work/pipeline_monitoring_data_models_20260324_095115_684762/processed/
+work/pipeline_monitoring_data_models_20260324_095115_684762/processed/*
+!work/pipeline_monitoring_data_models_20260324_095115_684762/processed/*.parquet

@@ -1,0 +1,49 @@
+{
+  "basic_input_shape": [
+    38787,
+    9
+  ],
+  "basic_prepared_shape": [
+    38787,
+    12
+  ],
+  "basic_feature_names": [
+    "age",
+    "bmi",
+    "blood_pressure_systolic",
+    "blood_pressure_diastolic",
+    "cholesterol",
+    "is_male",
+    "family_history_no",
+    "family_history_yes",
+    "smoker_yes",
+    "smoker_no",
+    "physical_activity_level_yes",
+    "physical_activity_level_no"
+  ],
+  "bio_input_shape": [
+    18851,
+    12
+  ],
+  "bio_prepared_shape": [
+    18851,
+    15
+  ],
+  "bio_feature_names": [
+    "age",
+    "bmi",
+    "blood_pressure_systolic",
+    "blood_pressure_diastolic",
+    "cholesterol",
+    "glucose_level",
+    "hba1c",
+    "triglycerides",
+    "is_male",
+    "family_history_no",
+    "family_history_yes",
+    "smoker_yes",
+    "smoker_no",
+    "physical_activity_level_yes",
+    "physical_activity_level_no"
+  ]
+}

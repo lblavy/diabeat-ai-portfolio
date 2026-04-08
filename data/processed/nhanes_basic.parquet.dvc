@@ -1,0 +1,5 @@
+outs:
+- md5: 2d3319411541fc73edd3430b32ccf175
+  size: 265209
+  hash: md5
+  path: nhanes_basic.parquet

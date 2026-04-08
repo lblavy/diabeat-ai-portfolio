@@ -1,0 +1,243 @@
+{
+  "run_dir": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_095115_684762",
+  "raw_csv_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_095115_684762/nhanes_all_cycles.csv",
+  "basic_parquet_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_095115_684762/processed/nhanes_basic.parquet",
+  "bio_parquet_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_095115_684762/processed/nhanes_bio.parquet",
+  "preprocessing_preview_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_095115_684762/preprocessing_preview.json",
+  "basic_model_artifacts_dir": "C:/dev/dIAbeat-ai/mlruns/201227978323266417/models/m-160d1b4406434801b2071ab95b10cbfd/artifacts",
+  "bio_model_artifacts_dir": "C:/dev/dIAbeat-ai/mlruns/617810428005482493/models/m-517baf5fd02a4d258e3d8e99e6c2a7f2/artifacts",
+  "basic_metrics": {
+    "rows": 7758,
+    "threshold": 0.4100000000000001,
+    "accuracy": 0.6612529002320185,
+    "precision": 0.2542372881355932,
+    "recall": 0.7986447241045499,
+    "f1": 0.3856942496493689,
+    "roc_auc": 0.7678084188327929,
+    "pr_auc": 0.3050776636102221,
+    "positive_rate": 0.4182779066769786
+  },
+  "basic_reference_run_name": "basic_final_logreg",
+  "basic_reference_run_id": "5c042d70762643349201da662728fad9",
+  "basic_evaluation_scope": "test_split_notebook_seed_42",
+  "basic_reference_metrics": {
+    "threshold": 0.4100000000000001,
+    "accuracy": 0.6612529002320185,
+    "precision": 0.2542372881355932,
+    "recall": 0.7986447241045499,
+    "f1": 0.3856942496493689,
+    "roc_auc": 0.7678084188327929,
+    "pr_auc": 0.3050776636102221,
+    "positive_rate": 0.4182779066769786
+  },
+  "basic_comparison": {
+    "threshold": {
+      "reference": 0.4100000000000001,
+      "current": 0.4100000000000001,
+      "delta": 0.0
+    },
+    "accuracy": {
+      "reference": 0.6612529002320185,
+      "current": 0.6612529002320185,
+      "delta": 0.0
+    },
+    "precision": {
+      "reference": 0.2542372881355932,
+      "current": 0.2542372881355932,
+      "delta": 0.0
+    },
+    "recall": {
+      "reference": 0.7986447241045499,
+      "current": 0.7986447241045499,
+      "delta": 0.0
+    },
+    "f1": {
+      "reference": 0.3856942496493689,
+      "current": 0.3856942496493689,
+      "delta": 0.0
+    },
+    "roc_auc": {
+      "reference": 0.7678084188327929,
+      "current": 0.7678084188327929,
+      "delta": 0.0
+    },
+    "pr_auc": {
+      "reference": 0.3050776636102221,
+      "current": 0.3050776636102221,
+      "delta": 0.0
+    },
+    "positive_rate": {
+      "reference": 0.4182779066769786,
+      "current": 0.4182779066769786,
+      "delta": 0.0
+    }
+  },
+  "basic_monitoring": {
+    "performance": {
+      "status": "ok",
+      "findings": []
+    },
+    "drift": {
+      "status": "ok",
+      "max_psi": 0.0,
+      "feature_psi": {
+        "age": 0.0,
+        "gender": 0.0,
+        "bmi": 0.0,
+        "blood_pressure_systolic": 0.0,
+        "blood_pressure_diastolic": 0.0,
+        "cholesterol": 0.0,
+        "family_history": 0.0,
+        "smoker": 0.0,
+        "physical_activity_level": 0.0
+      },
+      "top_drift_features": [
+        {
+          "feature": "age",
+          "psi": 0.0
+        },
+        {
+          "feature": "gender",
+          "psi": 0.0
+        },
+        {
+          "feature": "bmi",
+          "psi": 0.0
+        },
+        {
+          "feature": "blood_pressure_systolic",
+          "psi": 0.0
+        },
+        {
+          "feature": "blood_pressure_diastolic",
+          "psi": 0.0
+        }
+      ]
+    },
+    "business_diagnostic": {
+      "summary": "Aucun signal de degradation notable n'a ete detecte sur ce run.",
+      "action": "Le pipeline peut etre conserve en l'etat tout en poursuivant la surveillance reguliere."
+    }
+  },
+  "bio_metrics": {
+    "rows": 3771,
+    "threshold": 0.5400000000000001,
+    "accuracy": 0.9421904004242906,
+    "precision": 0.8390557939914163,
+    "recall": 0.7322097378277154,
+    "f1": 0.782,
+    "roc_auc": 0.9596976207914344,
+    "pr_auc": 0.8462042245139474,
+    "positive_rate": 0.1235746486343145
+  },
+  "bio_reference_run_name": "bio_final_rf",
+  "bio_reference_run_id": "4a299bf34d934792a092d0dab0528271",
+  "bio_evaluation_scope": "test_split_notebook_seed_42",
+  "bio_reference_metrics": {
+    "threshold": 0.5400000000000001,
+    "accuracy": 0.9421904004242906,
+    "precision": 0.8390557939914163,
+    "recall": 0.7322097378277154,
+    "f1": 0.782,
+    "roc_auc": 0.9596976207914344,
+    "pr_auc": 0.8462042245139474,
+    "positive_rate": 0.1235746486343145
+  },
+  "bio_comparison": {
+    "threshold": {
+      "reference": 0.5400000000000001,
+      "current": 0.5400000000000001,
+      "delta": 0.0
+    },
+    "accuracy": {
+      "reference": 0.9421904004242906,
+      "current": 0.9421904004242906,
+      "delta": 0.0
+    },
+    "precision": {
+      "reference": 0.8390557939914163,
+      "current": 0.8390557939914163,
+      "delta": 0.0
+    },
+    "recall": {
+      "reference": 0.7322097378277154,
+      "current": 0.7322097378277154,
+      "delta": 0.0
+    },
+    "f1": {
+      "reference": 0.782,
+      "current": 0.782,
+      "delta": 0.0
+    },
+    "roc_auc": {
+      "reference": 0.9596976207914344,
+      "current": 0.9596976207914344,
+      "delta": 0.0
+    },
+    "pr_auc": {
+      "reference": 0.8462042245139474,
+      "current": 0.8462042245139474,
+      "delta": 0.0
+    },
+    "positive_rate": {
+      "reference": 0.1235746486343145,
+      "current": 0.1235746486343145,
+      "delta": 0.0
+    }
+  },
+  "bio_monitoring": {
+    "performance": {
+      "status": "ok",
+      "findings": []
+    },
+    "drift": {
+      "status": "ok",
+      "max_psi": 0.0,
+      "feature_psi": {
+        "age": 0.0,
+        "gender": 0.0,
+        "bmi": 0.0,
+        "glucose_level": 0.0,
+        "hba1c": 0.0,
+        "blood_pressure_systolic": 0.0,
+        "blood_pressure_diastolic": 0.0,
+        "cholesterol": 0.0,
+        "triglycerides": 0.0,
+        "family_history": 0.0,
+        "smoker": 0.0,
+        "physical_activity_level": 0.0
+      },
+      "top_drift_features": [
+        {
+          "feature": "age",
+          "psi": 0.0
+        },
+        {
+          "feature": "gender",
+          "psi": 0.0
+        },
+        {
+          "feature": "bmi",
+          "psi": 0.0
+        },
+        {
+          "feature": "glucose_level",
+          "psi": 0.0
+        },
+        {
+          "feature": "hba1c",
+          "psi": 0.0
+        }
+      ]
+    },
+    "business_diagnostic": {
+      "summary": "Aucun signal de degradation notable n'a ete detecte sur ce run.",
+      "action": "Le pipeline peut etre conserve en l'etat tout en poursuivant la surveillance reguliere."
+    }
+  },
+  "deviant_data": {
+    "enabled": false,
+    "applied_changes": {}
+  },
+  "generated_at": "2026-03-24T09:52:33.091510"
+}

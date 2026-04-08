@@ -1,0 +1,266 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>dIAbeat-AI</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="hero-kicker">dIAbeat-AI</p>
+          <h1>Aide à la décision clinique augmentée par IA</h1>
+          <p class="hero-subtitle">
+            Saisissez les données patient pour obtenir une analyse assistée, non automatisée.
+          </p>
+          <p class="hero-frame">
+            Cet outil fournit une aide à l’appréciation clinique. Il ne remplace pas le jugement du médecin.
+          </p>
+          <a class="hero-link" href="#form-section">Commencer l’analyse ↓</a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="/resources/doctor_and_robot.png?v=20260319" alt="" class="hero-image">
+        </div>
+      </section>
+
+      <section id="form-section" class="form-section card-shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Agir</p>
+            <h2>Saisie des informations patient</h2>
+          </div>
+        </div>
+
+        <form id="prediction-form" class="analysis-form">
+          <p id="form-error" class="form-error hidden"></p>
+
+          <div class="form-card">
+            <div class="form-card-head">
+              <h3>Profil clinique</h3>
+              <p>Renseigner les informations disponibles au moment de l’évaluation.</p>
+            </div>
+
+            <div class="form-subsection">
+              <p class="form-subsection-title">Données démographiques</p>
+              <div class="form-grid">
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Âge <span class="field-help" title="Âge du patient au moment de l'évaluation.">?</span></span>
+                    <span class="label-meta">ans (18–120, ex. 54)</span>
+                  </span>
+                  <input name="age" type="number" min="18" max="120" placeholder="ex. 54" required>
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Sexe <span class="field-help" title="Sexe biologique renseigné pour le patient : homme ou femme.">?</span></span>
+                    <span class="label-meta">H/F</span>
+                  </span>
+                  <select name="gender" required>
+                    <option value="female" selected>Femme</option>
+                    <option value="male">Homme</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">IMC <span class="field-help" title="Indice de masse corporelle, rapport entre le poids et la taille au carré.">?</span></span>
+                    <span class="label-meta">kg/m² (0–150, ex. 27)</span>
+                  </span>
+                  <input name="bmi" type="number" min="0.1" max="150" step="0.1" placeholder="ex. 27" required>
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Antécédents familiaux <span class="field-help" title="Présence rapportée d'antécédents familiaux de diabète.">?</span></span>
+                    <span class="label-meta">oui/non</span>
+                  </span>
+                  <select name="family_history" required>
+                    <option value="no" selected>Non</option>
+                    <option value="yes">Oui</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <p class="form-subsection-title">Signes vitaux</p>
+              <div class="form-grid">
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Pression systolique <span class="field-help" title="Valeur haute de la pression artérielle.">?</span></span>
+                    <span class="label-meta">mmHg (0–350, ex. 128)</span>
+                  </span>
+                  <input name="blood_pressure_systolic" type="number" min="0.1" max="350" step="0.1" placeholder="ex. 128" required>
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Pression diastolique <span class="field-help" title="Valeur basse de la pression artérielle.">?</span></span>
+                    <span class="label-meta">mmHg (0–250, ex. 82)</span>
+                  </span>
+                  <input name="blood_pressure_diastolic" type="number" min="0.1" max="250" step="0.1" placeholder="ex. 82" required>
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Cholestérol <span class="field-help" title="Cholestérol total mesuré dans les analyses biologiques.">?</span></span>
+                    <span class="label-meta">mg/dL (0–1000, ex. 190)</span>
+                  </span>
+                  <input name="cholesterol" type="number" min="0.1" max="1000" step="0.1" placeholder="ex. 190" required>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <p class="form-subsection-title">Mode de vie</p>
+              <div class="form-grid">
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Tabac <span class="field-help" title="Usage déclaré du tabac.">?</span></span>
+                    <span class="label-meta">oui/non</span>
+                  </span>
+                  <select name="smoker" required>
+                    <option value="no" selected>Non</option>
+                    <option value="yes">Oui</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Activité physique régulière <span class="field-help" title="Pratique déclarée d'une activité physique régulière.">?</span></span>
+                    <span class="label-meta">oui/non</span>
+                  </span>
+                  <select name="physical_activity_level" required>
+                    <option value="yes">Oui</option>
+                    <option value="no">Non</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card form-card-bio">
+            <div class="form-card-head">
+              <h3>Biologie</h3>
+              <p>Renseigner les trois champs pour compléter l’analyse biologique.</p>
+            </div>
+            <div class="form-subsection">
+              <p class="form-subsection-title">Biologie</p>
+              <div class="form-grid">
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Glucose <span class="field-help" title="Glycémie mesurée lors du bilan biologique.">?</span></span>
+                    <span class="label-meta">mg/dL (0–1000, ex. 105)</span>
+                  </span>
+                  <input name="glucose_level" type="number" min="0.1" max="1000" step="0.1" placeholder="ex. 105">
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">HbA1c <span class="field-help" title="Hémoglobine glyquée, reflet du contrôle glycémique sur les derniers mois.">?</span></span>
+                    <span class="label-meta">% (0–30, ex. 5.8)</span>
+                  </span>
+                  <input name="hba1c" type="number" min="0.1" max="30" step="0.1" placeholder="ex. 5.8">
+                </label>
+                <label>
+                  <span class="label-line">
+                    <span class="label-main">Triglycérides <span class="field-help" title="Triglycérides mesurés dans le bilan lipidique.">?</span></span>
+                    <span class="label-meta">mg/dL (0–5000, ex. 150)</span>
+                  </span>
+                  <input name="triglycerides" type="number" min="0.1" max="5000" step="0.1" placeholder="ex. 150">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-button" type="submit" class="primary-cta">Lancer l’analyse</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="result-panel" class="results-section card-shell hidden">
+        <img src="/resources/robot.png?v=20260319" alt="" class="results-corner-robot" aria-hidden="true">
+        <div class="section-head results-head">
+          <div>
+            <p class="section-kicker">Analyser</p>
+            <h2>Restitution</h2>
+          </div>
+        </div>
+
+        <div id="global-banner" class="summary-hero summary-hero-moderate">
+          <div class="summary-hero-top">
+            <div class="summary-badge-wrap">
+              <img src="/resources/robot_head.png" alt="Icône assistant" class="summary-robot-icon">
+              <span id="global-badge" class="summary-badge summary-badge-moderate">⚠️ Vigilance</span>
+            </div>
+            <h3 id="global-title" class="summary-title">Signal à apprécier cliniquement</h3>
+          </div>
+          <p class="summary-level-line">Niveau de vigilance : <span id="global-level" class="vigilance-level vigilance-level-moderate">MODÉRÉ</span></p>
+          <p class="support-note">Ce résultat constitue un signal d’aide à l’appréciation du dossier. Il ne constitue pas une décision médicale.</p>
+          <p id="global-summary" class="summary-text"></p>
+        </div>
+
+        <div class="result-grid">
+          <article id="basic-card" class="result-card result-card-neutral">
+            <div class="result-card-head">
+              <div>
+                <h3 id="basic-title"></h3>
+                <p class="result-card-kicker">📋 Analyse clinique</p>
+              </div>
+              <span id="basic-badge" class="result-badge result-badge-neutral">Indication</span>
+            </div>
+            <p id="basic-summary" class="result-detail"></p>
+            <div class="result-points-block">
+              <p class="result-points-title">Indications principales</p>
+              <ul id="basic-contributors" class="result-points"></ul>
+            </div>
+          </article>
+
+          <article id="bio-card" class="result-card result-card-neutral">
+            <div class="result-card-head">
+              <div>
+                <h3 id="bio-title"></h3>
+                <p class="result-card-kicker">🧪 Analyse biologique</p>
+              </div>
+              <span id="bio-badge" class="result-badge result-badge-neutral">Indication</span>
+            </div>
+            <p id="bio-summary" class="result-detail"></p>
+            <div class="result-points-block">
+              <p class="result-points-title">Indications principales</p>
+              <ul id="bio-contributors" class="result-points"></ul>
+            </div>
+          </article>
+        </div>
+
+        <p id="disclaimer" class="disclaimer disclaimer-emphasis"></p>
+      </section>
+
+      <section id="usage-panel" class="usage-panel">
+        <div class="usage-panel-inner">
+          <p class="legal-notes-title">Cadre d’usage</p>
+          <p class="legal-notes-summary">
+            Ne pas saisir de données directement identifiantes. L’évaluation médicale prévaut en toutes circonstances.
+          </p>
+          <div class="legal-links">
+            <button type="button" class="legal-link" data-modal="authorized-use">Usages autorisés / interdits</button>
+            <button type="button" class="legal-link" data-modal="privacy">Données et confidentialité</button>
+            <button type="button" class="legal-link" data-modal="partial-analysis">Analyse partielle</button>
+            <button type="button" class="legal-link" data-modal="medical-supervision">Supervision médicale</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="legal-modal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card">
+        <button type="button" id="modal-close" class="modal-close" aria-label="Fermer">×</button>
+        <p id="modal-kicker" class="modal-kicker">Information</p>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
+

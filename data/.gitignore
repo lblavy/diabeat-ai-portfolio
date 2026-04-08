@@ -1,0 +1,8 @@
+/knhanes_all_years.csv
+/generated/nhanes_all_cycles_pipeline.csv
+/nhanes/
+/knhanes/
+
+# Tracabilite: toujours conservee dans Git
+!/tracability/
+!/tracability/**

@@ -1,0 +1,328 @@
+{
+  "run_dir": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_094607_198095",
+  "raw_csv_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_094607_198095/nhanes_all_cycles.csv",
+  "basic_parquet_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_094607_198095/processed/nhanes_basic.parquet",
+  "bio_parquet_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_094607_198095/processed/nhanes_bio.parquet",
+  "preprocessing_preview_path": "C:/dev/dIAbeat-ai/work/pipeline_monitoring_data_models_20260324_094607_198095/preprocessing_preview.json",
+  "basic_model_artifacts_dir": "C:/dev/dIAbeat-ai/mlruns/201227978323266417/models/m-160d1b4406434801b2071ab95b10cbfd/artifacts",
+  "bio_model_artifacts_dir": "C:/dev/dIAbeat-ai/mlruns/617810428005482493/models/m-517baf5fd02a4d258e3d8e99e6c2a7f2/artifacts",
+  "basic_metrics": {
+    "rows": 7758,
+    "threshold": 0.4100000000000001,
+    "accuracy": 0.29311678267594743,
+    "precision": 0.15177593490846503,
+    "recall": 0.9390125847047435,
+    "f1": 0.2613146551724138,
+    "roc_auc": 0.7135367806619476,
+    "pr_auc": 0.2515157068470791,
+    "positive_rate": 0.8237947924722867
+  },
+  "basic_reference_run_name": "basic_final_logreg",
+  "basic_reference_run_id": "5c042d70762643349201da662728fad9",
+  "basic_evaluation_scope": "test_split_notebook_seed_42",
+  "basic_reference_metrics": {
+    "threshold": 0.4100000000000001,
+    "accuracy": 0.6612529002320185,
+    "precision": 0.2542372881355932,
+    "recall": 0.7986447241045499,
+    "f1": 0.3856942496493689,
+    "roc_auc": 0.7678084188327929,
+    "pr_auc": 0.3050776636102221,
+    "positive_rate": 0.4182779066769786
+  },
+  "basic_comparison": {
+    "threshold": {
+      "reference": 0.4100000000000001,
+      "current": 0.4100000000000001,
+      "delta": 0.0
+    },
+    "accuracy": {
+      "reference": 0.6612529002320185,
+      "current": 0.29311678267594743,
+      "delta": -0.3681361175560711
+    },
+    "precision": {
+      "reference": 0.2542372881355932,
+      "current": 0.15177593490846503,
+      "delta": -0.10246135322712818
+    },
+    "recall": {
+      "reference": 0.7986447241045499,
+      "current": 0.9390125847047435,
+      "delta": 0.14036786060019357
+    },
+    "f1": {
+      "reference": 0.3856942496493689,
+      "current": 0.2613146551724138,
+      "delta": -0.12437959447695507
+    },
+    "roc_auc": {
+      "reference": 0.7678084188327929,
+      "current": 0.7135367806619476,
+      "delta": -0.05427163817084535
+    },
+    "pr_auc": {
+      "reference": 0.3050776636102221,
+      "current": 0.2515157068470791,
+      "delta": -0.053561956763143015
+    },
+    "positive_rate": {
+      "reference": 0.4182779066769786,
+      "current": 0.8237947924722867,
+      "delta": 0.4055168857953081
+    }
+  },
+  "basic_monitoring": {
+    "performance": {
+      "status": "critical",
+      "findings": [
+        {
+          "metric": "accuracy",
+          "delta": -0.3681361175560711,
+          "severity": "critical"
+        },
+        {
+          "metric": "precision",
+          "delta": -0.10246135322712818,
+          "severity": "critical"
+        },
+        {
+          "metric": "f1",
+          "delta": -0.12437959447695507,
+          "severity": "critical"
+        },
+        {
+          "metric": "roc_auc",
+          "delta": -0.05427163817084535,
+          "severity": "critical"
+        },
+        {
+          "metric": "pr_auc",
+          "delta": -0.053561956763143015,
+          "severity": "critical"
+        },
+        {
+          "metric": "positive_rate",
+          "delta": 0.4055168857953081,
+          "severity": "critical"
+        }
+      ]
+    },
+    "drift": {
+      "status": "critical",
+      "max_psi": 2.3361309453800647,
+      "feature_psi": {
+        "age": 0.0,
+        "gender": 0.0,
+        "bmi": 2.3361309453800647,
+        "blood_pressure_systolic": 0.0,
+        "blood_pressure_diastolic": 0.0,
+        "cholesterol": 0.0,
+        "family_history": 0.0,
+        "smoker": 0.0,
+        "physical_activity_level": 0.0
+      },
+      "top_drift_features": [
+        {
+          "feature": "bmi",
+          "psi": 2.3361309453800647
+        },
+        {
+          "feature": "age",
+          "psi": 0.0
+        },
+        {
+          "feature": "gender",
+          "psi": 0.0
+        },
+        {
+          "feature": "blood_pressure_systolic",
+          "psi": 0.0
+        },
+        {
+          "feature": "blood_pressure_diastolic",
+          "psi": 0.0
+        }
+      ]
+    },
+    "business_diagnostic": {
+      "summary": "Risque eleve de degradation du service d'aide a la decision.",
+      "action": "Bloquer la mise a disposition ou ouvrir une revue humaine avant tout usage operationnel."
+    }
+  },
+  "bio_metrics": {
+    "rows": 3771,
+    "threshold": 0.5400000000000001,
+    "accuracy": 0.4128878281622912,
+    "precision": 0.1863330843913368,
+    "recall": 0.9344569288389513,
+    "f1": 0.3107098381070984,
+    "roc_auc": 0.8490632075984723,
+    "pr_auc": 0.5940305340511507,
+    "positive_rate": 0.7101564571731637
+  },
+  "bio_reference_run_name": "bio_final_rf",
+  "bio_reference_run_id": "4a299bf34d934792a092d0dab0528271",
+  "bio_evaluation_scope": "test_split_notebook_seed_42",
+  "bio_reference_metrics": {
+    "threshold": 0.5400000000000001,
+    "accuracy": 0.9421904004242906,
+    "precision": 0.8390557939914163,
+    "recall": 0.7322097378277154,
+    "f1": 0.782,
+    "roc_auc": 0.9596976207914344,
+    "pr_auc": 0.8462042245139474,
+    "positive_rate": 0.1235746486343145
+  },
+  "bio_comparison": {
+    "threshold": {
+      "reference": 0.5400000000000001,
+      "current": 0.5400000000000001,
+      "delta": 0.0
+    },
+    "accuracy": {
+      "reference": 0.9421904004242906,
+      "current": 0.4128878281622912,
+      "delta": -0.5293025722619994
+    },
+    "precision": {
+      "reference": 0.8390557939914163,
+      "current": 0.1863330843913368,
+      "delta": -0.6527227096000795
+    },
+    "recall": {
+      "reference": 0.7322097378277154,
+      "current": 0.9344569288389513,
+      "delta": 0.2022471910112359
+    },
+    "f1": {
+      "reference": 0.782,
+      "current": 0.3107098381070984,
+      "delta": -0.4712901618929016
+    },
+    "roc_auc": {
+      "reference": 0.9596976207914344,
+      "current": 0.8490632075984723,
+      "delta": -0.11063441319296208
+    },
+    "pr_auc": {
+      "reference": 0.8462042245139474,
+      "current": 0.5940305340511507,
+      "delta": -0.2521736904627967
+    },
+    "positive_rate": {
+      "reference": 0.1235746486343145,
+      "current": 0.7101564571731637,
+      "delta": 0.5865818085388492
+    }
+  },
+  "bio_monitoring": {
+    "performance": {
+      "status": "critical",
+      "findings": [
+        {
+          "metric": "accuracy",
+          "delta": -0.5293025722619994,
+          "severity": "critical"
+        },
+        {
+          "metric": "precision",
+          "delta": -0.6527227096000795,
+          "severity": "critical"
+        },
+        {
+          "metric": "f1",
+          "delta": -0.4712901618929016,
+          "severity": "critical"
+        },
+        {
+          "metric": "roc_auc",
+          "delta": -0.11063441319296208,
+          "severity": "critical"
+        },
+        {
+          "metric": "pr_auc",
+          "delta": -0.2521736904627967,
+          "severity": "critical"
+        },
+        {
+          "metric": "positive_rate",
+          "delta": 0.5865818085388492,
+          "severity": "critical"
+        }
+      ]
+    },
+    "drift": {
+      "status": "critical",
+      "max_psi": 2.3621679957079005,
+      "feature_psi": {
+        "age": 0.0,
+        "gender": 0.0,
+        "bmi": 0.0,
+        "glucose_level": 0.0,
+        "hba1c": 2.3621679957079005,
+        "blood_pressure_systolic": 0.0,
+        "blood_pressure_diastolic": 0.0,
+        "cholesterol": 0.0,
+        "triglycerides": 0.0,
+        "family_history": 0.0,
+        "smoker": 0.0,
+        "physical_activity_level": 0.0
+      },
+      "top_drift_features": [
+        {
+          "feature": "hba1c",
+          "psi": 2.3621679957079005
+        },
+        {
+          "feature": "age",
+          "psi": 0.0
+        },
+        {
+          "feature": "gender",
+          "psi": 0.0
+        },
+        {
+          "feature": "bmi",
+          "psi": 0.0
+        },
+        {
+          "feature": "glucose_level",
+          "psi": 0.0
+        }
+      ]
+    },
+    "business_diagnostic": {
+      "summary": "Risque eleve de degradation du service d'aide a la decision.",
+      "action": "Bloquer la mise a disposition ou ouvrir une revue humaine avant tout usage operationnel."
+    }
+  },
+  "deviant_data": {
+    "enabled": true,
+    "applied_changes": {
+      "basic": {
+        "bmi": {
+          "strategy": "constant_high_value",
+          "configured_fraction": 0.75,
+          "replacement_value": 60.0,
+          "before_mean": 28.800826269442844,
+          "after_mean": 52.25287328889254,
+          "before_std": 6.912237236396282,
+          "after_std": 13.884280191780334
+        }
+      },
+      "bio": {
+        "hba1c": {
+          "strategy": "constant_high_value",
+          "configured_fraction": 0.75,
+          "replacement_value": 14.0,
+          "before_mean": 5.794010927802239,
+          "after_mean": 11.953562145244284,
+          "before_std": 1.1162701686077379,
+          "after_std": 3.5908416390166598
+        }
+      }
+    }
+  },
+  "generated_at": "2026-03-24T09:46:55.848392"
+}
